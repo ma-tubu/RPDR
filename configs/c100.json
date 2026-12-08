@@ -1,0 +1,42 @@
+{
+  "model": {
+    "hidden": 192,
+    "bottleneck": 16,
+    "relation_dim": 96,
+    "relation_hidden": 64,
+    "fusion_hidden": 128,
+    "gate_floor": 0.2,
+    "relation_prior": true,
+    "relation_residual_bound": 0.5,
+    "fusion": "relation",
+    "use_audio": true,
+    "purification": true,
+    "relation_conditioning": true
+  },
+  "training": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.005,
+    "batch_size": 32,
+    "affect_weighting": "none",
+    "relation_weighting": "none",
+    "class_weight_cap": 2.0,
+    "noise_sigmas": [
+      0.01,
+      0.03,
+      0.05
+    ],
+    "scheduler_patience": 6
+  },
+  "loss": {
+    "lambda_partial": 0.05,
+    "lambda_semantic": 0.25,
+    "lambda_recovery": 50.0,
+    "lambda_pair": 0.5,
+    "synthetic_weight": 0.25,
+    "clean_identity_weight": 0.1,
+    "margin": 0.1
+  },
+  "pairs": {
+    "max_donor_uses": 12
+  }
+}
